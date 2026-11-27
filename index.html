@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>윤예나 | 포트폴리오</title>
+    <style>
+        /* 기본 초기화 및 색상 변수 설정 */
+        :root {
+            --primary-color: #B85042;      /* 주색: 테라코타 레드 */
+            --primary-dark: #963E32;       /* 주색 어두운 톤 (호버 효과용) */
+            --secondary-color: #E7E8D1;    /* 보조색: 소프트 세이지 크림 */
+            --bg-light: #FAF9F5;           /* 배경색: 따뜻한 오프화이트 */
+            --text-dark: #2C2A29;          /* 본문 진한 글씨 */
+            --text-muted: #5C5855;         /* 보조 설명 글씨 */
+            --white: #FFFFFF;
+            --card-shadow: 0 4px 16px rgba(44, 42, 41, 0.06);
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.65;
+            word-break: keep-all;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* 상단 내비게이션 바 */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(250, 249, 245, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(184, 80, 66, 0.15);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-logo:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 1. 헤더 (Header) */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 5rem 1.25rem 4.5rem;
+            text-align: center;
+        }
+
+        header .badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1.2rem;
+        }
+
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 7rem 0;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 2. 소개 (About) */
+        .about-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            padding: 2.2rem;
+            box-shadow: var(--card-shadow);
+            border-left: 6px solid var(--primary-color);
+        }
+
+        .about-info-list {
+            list-style: none;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(184, 80, 66, 0.15);
+        }
+
+        .about-info-list li {
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .about-info-list li strong {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .about-card p {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        /* 3. 프로젝트 갤러리 (Projects) */
+        .projects-section {
+            background-color: var(--secondary-color);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* 작품 전체가 잘리지 않게 보여주는 이미지 영역 */
+        .project-image-wrapper {
+            width: 100%;
+            height: 280px;
+            background-color: #f4f5ef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+        }
+
+        .project-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* 영상 및 오디오 영역 */
+        .project-media-wrapper {
+            width: 100%;
+            background-color: #f4f5ef;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .project-media-wrapper video {
+            width: 100%;
+            max-height: 260px;
+            border-radius: 8px;
+            background-color: #000;
+        }
+
+        .project-media-wrapper audio {
+            width: 100%;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* 4. 스킬 (Skills) */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .skill-box {
+            background-color: var(--white);
+            border: 1px solid rgba(184, 80, 66, 0.2);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .skill-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .skill-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* 5. 연락처 (Contact) */
+        .contact-section {
+            background-color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2.5rem 1.75rem;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .contact-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.9rem 2rem;
+            border-radius: 999px;
+            transition: background-color 0.2s ease;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .contact-note {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 푸터 (Footer) */
+        footer {
+            background-color: var(--text-dark);
+            color: #d1cfc9;
+            text-align: center;
+            padding: 2.2rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        footer .ai-notice {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        footer .footer-contact {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        /* 모바일 반응형 조정 */
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 0.25rem;
+            }
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 0.35rem 0.55rem;
+            }
+            header {
+                padding: 3.5rem 1rem 3rem;
+            }
+            header h1 {
+                font-size: 1.9rem;
+            }
+            header p {
+                font-size: 1rem;
+            }
+            section {
+                padding: 4.5rem 0;
+            }
+            .about-card {
+                padding: 1.5rem;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 내비게이션 -->
+    <nav>
+        <div class="container nav-inner">
+            <a href="#top" class="nav-logo">윤예나</a>
+            <ul class="nav-links">
+                <li><a href="#about">소개</a></li>
+                <li><a href="#projects">프로젝트</a></li>
+                <li><a href="#skills">스킬</a></li>
+                <li><a href="#contact">연락처</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. 헤더 (이름, 한 줄 소개) -->
+    <header id="top">
+        <div class="container">
+            <span class="badge">간호학과</span>
+            <h1>윤예나</h1>
+            <p>따뜻한 기술로 사람을 돌보는 예비 간호사의 성장 기록입니다.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. 소개 (About) -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">소개</h2>
+                <p class="section-subtitle">나를 소개합니다</p>
+                <div class="about-card">
+                    <ul class="about-info-list">
+                        <li><strong>이름:</strong> 윤예나</li>
+                        <li><strong>학과:</strong> 간호학과</li>
+                    </ul>
+                    <p>
+                        <strong>이번 학기 느낀 점:</strong><br>
+                        간호학과에 입학해 기초 전공 지식을 배우며 사람을 돌보는 일의 가치를 깊이 느끼고 있습니다. 특히 AI 도구를 활용해 건강 정보를 카드뉴스와 콘텐츠로 직접 만들어보면서, 복잡한 의학 지식을 누구나 이해하기 쉽게 전달하는 소통의 중요성을 배웠습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 프로젝트 갤러리 (Projects) -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <h2 class="section-title">프로젝트 갤러리</h2>
+                <p class="section-subtitle">이번 학기 AI 도구를 활용해 직접 기획하고 제작한 결과물입니다</p>
+                
+                <div class="project-grid">
+                    <!-- 프로젝트 1 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work1.png" alt="간호학과 카드뉴스 1" onerror="this.onerror=null; this.src='https://placehold.co/600x600/E7E8D1/B85042?text=간호학과+카드뉴스+1%0A(images/work1.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">05 주차, claud</span>
+                            <h3 class="project-title">간호학과 카드뉴스</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 2 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work2.png" alt="간호학과 카드뉴스 2" onerror="this.onerror=null; this.src='https://placehold.co/600x600/E7E8D1/B85042?text=간호학과+카드뉴스+2%0A(images/work2.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">05 주차, claud</span>
+                            <h3 class="project-title">간호학과 카드뉴스</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 3 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work3.png" alt="간호학과 카드뉴스 3" onerror="this.onerror=null; this.src='https://placehold.co/600x600/E7E8D1/B85042?text=간호학과+카드뉴스+3%0A(images/work3.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">05주차, claud</span>
+                            <h3 class="project-title">간호학과 카드뉴스</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 4 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work4.png" alt="간호학과 카드뉴스 4" onerror="this.onerror=null; this.src='https://placehold.co/600x600/E7E8D1/B85042?text=간호학과+카드뉴스+4%0A(images/work4.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">05 주차, claud</span>
+                            <h3 class="project-title">간호학과 카드뉴스</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 5 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work5.png" alt="간호학과 카드뉴스 5" onerror="this.onerror=null; this.src='https://placehold.co/600x600/E7E8D1/B85042?text=간호학과+카드뉴스+5%0A(images/work5.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">05 주차, claud</span>
+                            <h3 class="project-title">간호학과 카드뉴스</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 6 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work6.png" alt="간호학과 카드뉴스 6" onerror="this.onerror=null; this.src='https://placehold.co/600x600/E7E8D1/B85042?text=간호학과+카드뉴스+6%0A(images/work6.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">05 주차, claud</span>
+                            <h3 class="project-title">간호학과 카드뉴스</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 7 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work7.png" alt="명함 앞" onerror="this.onerror=null; this.src='https://placehold.co/600x350/B85042/E7E8D1?text=명함+앞%0A(images/work7.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">06, ChatGPT</span>
+                            <h3 class="project-title">명함 앞</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 8 -->
+                    <article class="project-card">
+                        <div class="project-image-wrapper">
+                            <img src="images/work8.png" alt="명함 뒤" onerror="this.onerror=null; this.src='https://placehold.co/600x350/B85042/E7E8D1?text=명함+뒤%0A(images/work8.png)';">
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">06, ChatGPT</span>
+                            <h3 class="project-title">명함 뒤</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 9: promo.mp4 영상 -->
+                    <article class="project-card">
+                        <div class="project-media-wrapper">
+                            <video controls preload="metadata">
+                                <source src="images/promo.mp4" type="video/mp4">
+                                브라우저가 비디오 재생을 지원하지 않습니다. (images/promo.mp4)
+                            </video>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">AI 영상 제작</span>
+                            <h3 class="project-title">프로모션 영상</h3>
+                        </div>
+                    </article>
+
+                    <!-- 프로젝트 10: podcast.mp3 소리 -->
+                    <article class="project-card">
+                        <div class="project-media-wrapper">
+                            <audio controls preload="metadata">
+                                <source src="images/podcast.mp3" type="audio/mpeg">
+                                브라우저가 오디오 재생을 지원하지 않습니다. (images/podcast.mp3)
+                            </audio>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-tag">AI 오디오 제작</span>
+                            <h3 class="project-title">팟캐스트 오디오</h3>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 스킬 (Skills) -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title">스킬</h2>
+                <p class="section-subtitle">전공 학습과 콘텐츠 제작을 위해 익힌 도구와 역량입니다</p>
+
+                <div class="skills-grid">
+                    <div class="skill-box">
+                        <div class="skill-icon">AI</div>
+                        <h3>생성형 AI 프롬프트</h3>
+                        <p>목적에 맞는 텍스트 초안 작성, 이미지 및 오디오·영상 생성 프롬프트 설계</p>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-icon">🎨</div>
+                        <h3>시각·미디어 콘텐츠</h3>
+                        <p>건강 정보를 직관적으로 전달하는 포스터, 영상 및 팟캐스트 구성</p>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-icon">🩺</div>
+                        <h3>기초 간호 지식</h3>
+                        <p>기초 간호학 학습 및 올바른 건강 정보 선별·검증 역량</p>
+                    </div>
+                    <div class="skill-box">
+                        <div class="skill-icon">💻</div>
+                        <h3>웹 기초 (HTML/CSS)</h3>
+                        <p>웹페이지 구조 이해 및 포트폴리오 사이트 제작·수정</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 연락처 (Contact) -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">연락처</h2>
+                <p class="section-subtitle">프로젝트 피드백이나 학습 교류는 언제든 환영합니다</p>
+
+                <div class="contact-card">
+                    <p>함께 성장하고 소통할 기회를 기다립니다.<br>아래 버튼을 눌러 이메일로 편하게 연락해 주세요.</p>
+                    <a href="mailto:student.nurse@example.com" class="contact-btn">이메일 보내기</a>
+                    <span class="contact-note">student.nurse@example.com</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer>
+        <p class="ai-notice">이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다</p>
+        <div class="footer-contact">
+            <p>1. e-mail : ef070731@mail.com</p>
+            <p>2. instagram : @yunyena</p>
+        </div>
+        <p>@2026 YUNYENA. All rights reseved.</p>
+    </footer>
+
+</body>
+</html>
